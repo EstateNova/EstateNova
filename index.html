@@ -55,5 +55,30 @@ function openModal(type){let title='',content='';if(type==='list'){title='Submit
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function demoSubmit(e,label){e.preventDefault();alert(label+' received in this demo only. No information has been sent or saved.');closeModal()}
 function details(i){let h=homes[i];document.getElementById('modalTitle').textContent=h.type+' in '+h.address;document.getElementById('modalContent').innerHTML=`<div class="photo" style="height:230px;border-radius:10px;background-image:url('https://images.unsplash.com/${h.img}?auto=format&fit=crop&w=900&q=80')"></div><h2>${h.price}</h2><p><b>${h.address}</b> · ${h.kind}</p><p>${h.beds} bedrooms · ${h.baths} bathrooms · ${h.sqft} sqft</p><p>${h.desc}</p><div class="notice">Sample property for demonstration. This is not a verified or available listing.</div><button class="primary" onclick="alert('Messaging will be added when the backend is connected.')">Contact listing agent</button>`;document.getElementById('modal').classList.add('open')}
-render();
+
+  async function signUp(e) {
+  e.preventDefault();
+  const form = e.target;
+  const role = form.querySelector('select').value;
+  const inputs = form.querySelectorAll('input');
+  const email = inputs[0].value.trim();
+  const password = inputs[1].value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { role: role },
+      emailRedirectTo: 'https://estatenova.github.io/EstateNova/'
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Registration started! Please check your email to confirm your account.');
+  closeModal();
+}render();
 </script></body></html>
